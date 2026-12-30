@@ -30,6 +30,8 @@
     /* ─── CSS Variables ──────────────────────────────── */
     :root {
       --primary:    #2d6a4f;
+      --ink-green:  #2d6a4f;  /* green for text; --primary is for fills */
+      --muted:      #5f6b65;
       --accent:     #52b788;
       --light:      #d8f3dc;
       --bg:         #f8fdf9;
@@ -250,13 +252,13 @@
     .upload-zone .upload-icon { font-size: 3rem; }
     .upload-zone p {
       font-size: .95rem;
-      color: var(--primary);
+      color: var(--ink-green);
       font-weight: 600;
       text-align: center;
     }
     .upload-zone small {
       font-size: .8rem;
-      color: #5a8070;
+      color: var(--muted);
     }
 
     /* Image preview */
@@ -310,7 +312,7 @@
     }
     .btn-secondary {
       background: var(--light);
-      color: var(--primary);
+      color: var(--ink-green);
       flex: 1;
     }
     .btn-danger {
@@ -320,7 +322,7 @@
     .btn-full { width: 100%; }
     .btn-ghost {
       background: none;
-      color: var(--primary);
+      color: var(--ink-green);
       padding: 10px 16px;
       font-weight: 600;
     }
@@ -408,14 +410,14 @@
     .result-common-name {
       font-size: 1.75rem;
       font-weight: 800;
-      color: #1b1b1b;
+      color: var(--text);
       line-height: 1.2;
       margin-bottom: 4px;
     }
     .result-sci-name {
       font-style: italic;
       font-size: 15px;
-      color: #666;
+      color: var(--muted);
       margin-bottom: 8px;
     }
     .conf-pill {
@@ -425,7 +427,7 @@
     .result-description-text {
       font-size: .93rem;
       line-height: 1.65;
-      color: #333;
+      color: var(--text);
     }
     .result-cards-pad {
       padding: 10px 16px 0;
@@ -448,7 +450,7 @@
       cursor: pointer;
       font-size: .9rem;
       font-weight: 700;
-      color: var(--primary);
+      color: var(--ink-green);
       font-family: inherit;
       text-align: left;
       min-height: 48px;
@@ -489,7 +491,7 @@
     }
     .care-tips-text {
       font-size: .88rem;
-      color: #666;
+      color: var(--muted);
       line-height: 1.6;
     }
     /* ─── Result action bar ──────────────────────────── */
@@ -523,7 +525,7 @@
     .badge-high   { background: #d1fae5; color: #065f46; }
     .badge-medium { background: #fef3c7; color: #92400e; }
     .badge-low    { background: #fee2e2; color: #991b1b; }
-    .badge-native     { background: #d8f3dc; color: var(--primary); }
+    .badge-native     { background: #d8f3dc; color: #2d6a4f; }
     .badge-introduced { background: #fce7f3; color: #9d174d; }
     .badge-cultivated { background: #ede9fe; color: #5b21b6; }
 
@@ -545,7 +547,7 @@
     .info-card p {
       font-size: .95rem;
       line-height: 1.6;
-      color: #333;
+      color: var(--text);
     }
 
     /* Feature list */
@@ -561,7 +563,7 @@
       gap: 8px;
       font-size: .93rem;
       line-height: 1.4;
-      color: #333;
+      color: var(--text);
     }
     .feature-list li::before {
       content: "🌿";
@@ -582,7 +584,7 @@
       padding: 12px 14px;
       font-size: .9rem;
       line-height: 1.5;
-      color: var(--primary);
+      color: var(--ink-green);
       display: flex;
       gap: 8px;
     }
@@ -605,8 +607,8 @@
       margin: 20px;
     }
     .not-palm-card .emoji { font-size: 3.5rem; margin-bottom: 16px; }
-    .not-palm-card h2 { font-size: 1.3rem; color: var(--primary); margin-bottom: 10px; }
-    .not-palm-card p { color: #555; line-height: 1.6; margin-bottom: 20px; }
+    .not-palm-card h2 { font-size: 1.3rem; color: var(--ink-green); margin-bottom: 10px; }
+    .not-palm-card p { color: var(--muted); line-height: 1.6; margin-bottom: 20px; }
 
     /* Error card */
     .error-card {
@@ -619,7 +621,7 @@
     }
     .error-card .emoji { font-size: 2rem; margin-bottom: 12px; }
     .error-card h3 { color: #dc2626; margin-bottom: 8px; }
-    .error-card p { font-size: .9rem; color: #555; line-height: 1.5; margin-bottom: 16px; }
+    .error-card p { font-size: .9rem; color: var(--muted); line-height: 1.5; margin-bottom: 16px; }
 
     /* ─── HISTORY SCREEN ─────────────────────────────── */
     #screen-history {
@@ -675,7 +677,7 @@
     .history-name {
       font-size: 1rem;
       font-weight: 700;
-      color: var(--primary);
+      color: var(--ink-green);
       margin-bottom: 3px;
       white-space: nowrap;
       overflow: hidden;
@@ -718,8 +720,8 @@
       object-fit: cover;
       border-radius: var(--radius-sm);
     }
-    .detail-section { font-size: .88rem; line-height: 1.55; color: #444; }
-    .detail-section strong { color: var(--primary); display: block; margin-bottom: 4px; font-size: .75rem; text-transform: uppercase; letter-spacing: .06em; }
+    .detail-section { font-size: .88rem; line-height: 1.55; color: var(--muted); }
+    .detail-section strong { color: var(--ink-green); display: block; margin-bottom: 4px; font-size: .75rem; text-transform: uppercase; letter-spacing: .06em; }
 
     .history-clear-wrap {
       padding: 12px 16px;
@@ -750,11 +752,11 @@
     .settings-card h2 {
       font-size: 1rem;
       font-weight: 700;
-      color: var(--primary);
+      color: var(--ink-green);
     }
     .settings-card p, .settings-card small {
       font-size: .88rem;
-      color: #666;
+      color: var(--muted);
       line-height: 1.55;
     }
 
@@ -805,10 +807,10 @@
       border-radius: var(--radius-sm);
       padding: 14px;
       font-size: .85rem;
-      color: var(--primary);
+      color: var(--ink-green);
       line-height: 1.55;
     }
-    .info-box a { color: var(--primary); font-weight: 700; }
+    .info-box a { color: var(--ink-green); font-weight: 700; }
 
     /* Stats */
     .stats-row {
@@ -822,7 +824,7 @@
       padding: 14px;
       text-align: center;
     }
-    .stat-num { font-size: 1.6rem; font-weight: 800; color: var(--primary); }
+    .stat-num { font-size: 1.6rem; font-weight: 800; color: var(--ink-green); }
     .stat-label { font-size: .75rem; color: #6a9080; margin-top: 2px; }
 
     /* ─── Misc utilities ─────────────────────────────── */
@@ -954,7 +956,7 @@
     .milestone-chip .mc-label {
       font-size: .62rem;
       font-weight: 700;
-      color: var(--primary);
+      color: var(--ink-green);
       text-align: center;
       line-height: 1.25;
     }
@@ -1211,7 +1213,7 @@
       padding: 7px 20px;
       font-size: .85rem;
       font-weight: 700;
-      color: #5a8070;
+      color: var(--muted);
       cursor: pointer;
       transition: background .15s, color .15s;
       white-space: nowrap;
@@ -1244,8 +1246,8 @@
       border-radius: 8px;
       flex-shrink: 0;
     }
-    .map-popup .mp-name { font-weight: 700; color: var(--primary); font-size: .88rem; }
-    .map-popup .mp-date { color: #888; font-size: .75rem; margin-top: 3px; }
+    .map-popup .mp-name { font-weight: 700; color: #2d6a4f; font-size: .88rem; }
+    .map-popup .mp-date { color: var(--muted); font-size: .75rem; margin-top: 3px; }
 
     /* No-coords notice in map view */
     .map-no-coords {
@@ -1306,7 +1308,7 @@
       flex: 1;
       font-size: .95rem;
       font-weight: 700;
-      color: var(--primary);
+      color: var(--ink-green);
       overflow: hidden;
       text-overflow: ellipsis;
       white-space: nowrap;
@@ -1320,7 +1322,7 @@
       font-size: 1.1rem;
       line-height: 1;
       cursor: pointer;
-      color: var(--primary);
+      color: var(--ink-green);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -1527,7 +1529,7 @@
     .btn-outline {
       background: transparent;
       border: 1.5px solid var(--primary);
-      color: var(--primary);
+      color: var(--ink-green);
       padding: 10px 14px;
       border-radius: var(--radius-sm);
       font-size: .85rem;
@@ -1675,7 +1677,7 @@
       transition: color .15s;
       -webkit-tap-highlight-color: transparent;
     }
-    .nav-tab.active { color: var(--primary); }
+    .nav-tab.active { color: var(--ink-green); }
     .nav-tab-icon { font-size: 1.25rem; line-height: 1; }
     .nav-tab-label { font-size: .6rem; font-weight: 600; letter-spacing: .02em; }
 
@@ -1722,7 +1724,7 @@
     }
     .apikey-modal-body {
       font-size: .9rem;
-      color: #555;
+      color: var(--muted);
       line-height: 1.55;
       margin-top: -4px;
     }
@@ -1866,6 +1868,8 @@
         --card-bg:   #1c2e23;
         --text:      #e4f0e8;
         --light:     #2a4035;
+        --ink-green: #7fd3a6;
+        --muted:     #a9bfb3;
         --shadow:    0 2px 12px rgba(0,0,0,.4);
         --shadow-lg: 0 6px 28px rgba(0,0,0,.55);
       }
@@ -1945,9 +1949,9 @@
     }
     .fieldguide-title {
       font-size: .78rem; font-weight: 800; letter-spacing: 1px;
-      text-transform: uppercase; color: #2d6a4f;
+      text-transform: uppercase; color: var(--ink-green);
     }
-    .fieldguide-count { font-size: .85rem; font-weight: 800; color: #1b4332; }
+    .fieldguide-count { font-size: .85rem; font-weight: 800; color: var(--ink-green); }
     .fieldguide-bar {
       height: 8px; border-radius: 999px; background: #d8ece0; overflow: hidden; margin-bottom: 16px;
     }
@@ -1966,7 +1970,7 @@
     .fg-emoji { font-size: 1.9rem; line-height: 1; margin-bottom: 5px; }
     .fg-tile.locked .fg-emoji { filter: grayscale(1); opacity: .3; }
     .fg-name { font-size: .68rem; font-weight: 700; color: #1b4332; line-height: 1.2; }
-    .fg-tile.locked .fg-name { color: #9aa6a0; }
+    .fg-tile.locked .fg-name { color: #66736c; }
     .fg-check { position: absolute; top: 6px; right: 8px; font-size: .8rem; }
     .fg-rdot { position: absolute; top: 9px; left: 9px; width: 8px; height: 8px; border-radius: 50%; }
     .fg-rdot.common   { background: #52b788; }
