@@ -2,7 +2,7 @@
 
 This small Cloudflare Worker lets people use Palm ID without an API key. It holds the key, so the key never reaches a visitor's browser.
 
-**What it costs you.** Cloudflare's free plan is enough. Each identification costs your Anthropic account about 3 cents, or up to about 6 with three photos and a long answer. The caps below stop it at 30 requests a day, so the worst case is about $1.80 a day.
+**What it costs you.** Cloudflare's free plan is enough. Each identification costs your Anthropic account about 3 to 4 cents, or up to about 9 with three photos and a long answer. The caps below stop it at 30 requests a day, so the worst case is about $2.70 a day.
 
 **What stops abuse.** The browser can send only photos or a palm question. The worker sets the prompt, the model and the reply length. Each visitor gets 5 requests a day and everyone together gets 30. Follow-up questions count too.
 
