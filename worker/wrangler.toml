@@ -1,0 +1,17 @@
+name = "palm-id"
+main = "src/entry.js"
+compatibility_date = "2026-10-01"
+
+[vars]
+ALLOWED_ORIGIN = "https://willyvolk.github.io"
+MODEL = "claude-opus-4-6"
+PER_VISITOR_DAILY = "5"
+TOTAL_DAILY = "30"
+
+[[durable_objects.bindings]]
+name = "COUNTER"
+class_name = "Counter"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["Counter"]
