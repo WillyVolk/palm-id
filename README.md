@@ -52,7 +52,7 @@ A generic "identify this plant" prompt will often get the genus right and the sp
 
 So instead of asking Claude to identify any plant from first principles, the prompt pre-loads the confusion pairs for South Florida, California, and the Caribbean. It names the distinguishing feature for each pair. When the model sees a swollen-trunked palm, it already knows to look for whether the bulge is at the base (Bottle) or the middle (Spindle).
 
-Adding a new region is one edit: drop the relevant pairs and distinguishing features into the `SYSTEM_PROMPT` constant near the top of `index.html`.
+Adding a new region is one edit: drop the relevant pairs and distinguishing features into `prompt.js`.
 
 ## Sample output
 
@@ -118,11 +118,13 @@ python3 -m http.server 8080
 
 > Service workers require HTTPS (or localhost). For local testing, `localhost` works fine. If you deploy to a custom domain, make sure it's HTTPS or the PWA install and offline features won't work.
 
-On first launch, the app will prompt you for your Anthropic API key. It's stored in `localStorage` — it never leaves your device except as the bearer token on calls to `api.anthropic.com`.
+On first launch, the app will prompt you for your Anthropic API key. It's stored in `localStorage` — it is sent only to `api.anthropic.com`.
+
+**Let people try it without a key.** Set up the optional worker in [`worker/`](worker/README.md). It gives each visitor a few free identifications a day on your key, with daily caps on what you can spend.
 
 ## Customizing it
 
-**Change the region.** The system prompt in `index.html` has detailed confusion pairs for South Florida, California, and the Caribbean. If you're building for a different region — Southeast Asia, Australia, the Canary Islands — replace or extend the regional sections with the species and confusion pairs relevant to you.
+**Change the region.** The system prompt in `prompt.js` has detailed confusion pairs for South Florida, California, and the Caribbean. If you're building for a different region — Southeast Asia, Australia, the Canary Islands — replace or extend the regional sections with the species and confusion pairs relevant to you.
 
 **Change the model.** The model is set in one constant:
 ```js
@@ -142,7 +144,9 @@ Swap it for `claude-sonnet-4-6` if you want faster, cheaper calls and are willin
 ## Files
 
 ```
-index.html      The entire app — HTML, CSS, and JS in one file
+index.html      The app — HTML, CSS, and JS in one file
+prompt.js       The palm expert prompt
+worker/         Optional: free tries for visitors without a key
 sw.js           Service worker — caches the app shell for offline/fast load
 manifest.json   PWA manifest — icons, display mode, theme color
 icon-192.png    App icon (192×192)
