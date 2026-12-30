@@ -12,14 +12,6 @@
   <!-- PWA manifest -->
   <link rel="manifest" href="manifest.json" />
 
-  <!-- Leaflet (map for Feature 1) — pinned with Subresource Integrity so a
-       compromised CDN can't inject script onto a page that holds the API key -->
-  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
-        integrity="sha384-sHL9NAb7lN7rfvG5lfHpm643Xkcjzp4jFvuavGOndn6pjVqS6ny56CAt3nsEVT4H"
-        crossorigin="anonymous" referrerpolicy="no-referrer" />
-  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
-          integrity="sha384-cxOPjt7s7Iz04uaHJceBmS+qpjv2JkIHNVcuOrM+YHwZOmJGBXI00mdUXEq65HTH"
-          crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 
   <!-- Apple touch icon fallback (generated inline via JS below) -->
   <link rel="apple-touch-icon" href="icon-512.png" />
@@ -1260,7 +1252,7 @@
       box-shadow: var(--shadow);
       min-height: 350px;
     }
-    #history-map { width: 100%; height: 100%; min-height: 350px; }
+    #history-map { padding: 0; color: var(--muted); text-align: center; line-height: 2.4; width: 100%; height: 100%; min-height: 350px; }
 
     /* Override Leaflet popup styling */
     .leaflet-popup-content-wrapper {
@@ -3747,8 +3739,33 @@ function toggleHistoryView(mode) {
   }
 }
 
+// Leaflet loads only when the map is first opened, so a weak signal can't hold
+// up the rest of the app. Pinned with Subresource Integrity so a compromised CDN
+// can't inject script onto a page that may hold an API key.
+let leafletLoading = null;
+function loadLeaflet() {
+  if (window.L) return Promise.resolve();
+  leafletLoading ??= Promise.all([
+    ['link',   { rel: 'stylesheet', href: 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.css', integrity: 'sha384-sHL9NAb7lN7rfvG5lfHpm643Xkcjzp4jFvuavGOndn6pjVqS6ny56CAt3nsEVT4H' }],
+    ['script', { src: 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js', integrity: 'sha384-cxOPjt7s7Iz04uaHJceBmS+qpjv2JkIHNVcuOrM+YHwZOmJGBXI00mdUXEq65HTH' }],
+  ].map(([tag, props]) => new Promise((resolve, reject) => {
+    const el = Object.assign(document.createElement(tag), props, { crossOrigin: 'anonymous', referrerPolicy: 'no-referrer', onload: resolve });
+    el.onerror = () => { el.remove(); reject(new Error('Map code did not load')); };
+    document.head.prepend(el);   // before our own styles, so ours still win
+  }))).catch(err => { leafletLoading = null; throw err; });
+  return leafletLoading;
+}
+
 /** Render (or refresh) the Leaflet map with pins for all geotagged entries. */
-function renderHistoryMap() {
+async function renderHistoryMap() {
+  try {
+    await loadLeaflet();
+  } catch (err) {
+    console.error(err);
+    if (!leafletMap) $('history-map').textContent = 'The map needs a better connection. Tap Map to try again.';
+    return;
+  }
+  if (!leafletMap) $('history-map').textContent = '';
   const history = getHistory().filter(e => e.lat != null && e.lng != null);
 
   // Lazy-init the Leaflet map
