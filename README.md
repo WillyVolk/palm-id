@@ -2,7 +2,7 @@
 
 A progressive web app that identifies palm trees from photos using Claude. Point your phone at a palm, tap Identify, and get the species name, distinguishing features, and native range in a few seconds. No app store, no account — install it straight from the browser.
 
-**[▶ Try it live](https://willyvolk.github.io/palm-id/)** — runs entirely in your browser. You'll need your own [Anthropic API key](https://console.anthropic.com) to run an identification (it's stored only on your device).
+**[▶ Try it live](https://willyvolk.github.io/palm-id/)** — free, with no account or key. You get five requests a day. To do more, add your own [Anthropic API key](https://platform.claude.com) in Settings (it's stored only on your device).
 
 ## What it does
 
@@ -12,7 +12,7 @@ A progressive web app that identifies palm trees from photos using Claude. Point
 - **Maps your sightings** on an interactive map so you can see where you found what
 - **Builds a collection with a field guide** — tracks how many of ~30 palms you've discovered (a "12 / 30" progress grid), and assigns each find a rarity (common / uncommon / rare) worth points, so spotting an Old Man Palm feels like a score, not a log entry
 - **Answers follow-up questions** about any identified palm in a short chat
-- **Installs like an app** and loads instantly offline (it's a PWA), with no server, account, or backend
+- **Installs like an app** and loads instantly offline (it's a PWA), with no account to create
 
 ## Screenshots
 
@@ -40,7 +40,7 @@ Camera / photo library  →  Claude Vision  →  Structured result  →  History
 ```
 
 1. **Capture photos.** Take 1–3 photos of the palm. More angles improve accuracy — if the trunk and the fronds are hard to see in one shot, add a second.
-2. **Send to Claude.** Photos are resized client-side (1024px max) and sent as base64 image blocks in a single API call. No server involved — the call goes directly from your browser to `api.anthropic.com`.
+2. **Send to Claude.** Photos are resized client-side (1024px max) and sent as base64 image blocks in a single API call. With your own key, the call goes straight from your browser to `api.anthropic.com`. Free tries go through a small worker that holds the key and keeps no photos.
 3. **Parse the result.** Claude returns structured JSON: common name, scientific name, confidence level, key identifying features, native range, and the most similar species to rule out.
 4. **Save to history.** Each identification is stored in `localStorage` with the thumbnail, GPS coordinates (if permitted), and any notes you add. The history screen lets you search and filter past sightings.
 
@@ -118,7 +118,7 @@ python3 -m http.server 8080
 
 > Service workers require HTTPS (or localhost). For local testing, `localhost` works fine. If you deploy to a custom domain, make sure it's HTTPS or the PWA install and offline features won't work.
 
-On first launch, the app will prompt you for your Anthropic API key. It's stored in `localStorage` — it is sent only to `api.anthropic.com`.
+If you run your own copy without the worker, the app asks for your Anthropic API key the first time you identify a palm. It's stored in `localStorage` — it is sent only to `api.anthropic.com`.
 
 **Let people try it without a key.** Set up the optional worker in [`worker/`](worker/README.md). It gives each visitor a few free identifications a day on your key, with daily caps on what you can spend.
 

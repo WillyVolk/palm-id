@@ -2451,7 +2451,7 @@ const API_URL             = 'https://api.anthropic.com/v1/messages';
 
 // Set this to your deployed worker's address (see worker/README.md) to give
 // visitors a few free identifications a day without a key. Empty = off.
-const FREE_API_URL        = '';
+const FREE_API_URL        = 'https://palm-id.willyvolk.workers.dev';
 
 // The prompt lives in prompt.js so the worker can use the same copy.
 const loadPrompt = async () => (await import('./prompt.js')).SYSTEM_PROMPT;
