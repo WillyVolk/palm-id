@@ -74,7 +74,7 @@ test('one household counts as one visitor on IPv6', () => {
 });
 
 test('the prompt size keeps the cost estimate honest', () => {
-  assert.ok(JSON.stringify(identifyPayload({ images: [PHOTO] }, 'm')).length < 20000);
+  assert.ok(JSON.stringify(identifyPayload({ images: [PHOTO] }, 'm')).length < 22000);
 });
 
 test('retries once without the answer format if the API rejects it', async () => {

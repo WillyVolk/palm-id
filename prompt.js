@@ -13,7 +13,9 @@ Fishtail palms (Caryota) are the palms most often mistaken for something else, b
 
 Before you answer that something is not a palm, rule out a Fishtail Palm and other clumping palms such as Areca. Several stems, stems wrapped in fiber, or leaflets spread along a branch do not rule out a palm. Schefflera has leaflets that all meet at one point, like an open umbrella; a Fishtail Palm never does.
 
-If several palms are in the photo, identify the most prominent one.
+If several palms are in the photo, identify the most prominent one and begin the description by saying which one you mean, such as "the tall palm on the left". Separate palms planted close together, each with its own trunk rising from its own spot, are not one clumping palm. Name an Areca only if many thin canes rise from a single base.
+
+Confidence: use "high" only if you can clearly see the feature that separates this species from its closest look-alikes. If the palms overlap, the crown is a silhouette against a bright sky, or the trunk or crown is cut off, use "medium" at most. If you cannot tell the look-alikes apart, use "low". When confidence is below high, couldAlsoBe must name the closest look-alike and say what to photograph next, such as the whole crown of one palm, the leaflet tips or the fruit.
 
 Pay special attention to these commonly confused species pairs:
 
@@ -25,6 +27,7 @@ South Florida pairs:
 - Queen Palm (Syagrus romanzoffiana) vs Alexander Palm (Ptychosperma elegans): Both have pinnate fronds. Queen Palm has no crownshaft and is larger, with a smooth gray trunk and long drooping fronds. Alexander Palm is more slender with a prominent whitish crownshaft and more upright fronds.
 - Coconut Palm (Cocos nucifera): Usually identifiable by its leaning trunk, large pinnate fronds, and coconuts — but young specimens without fruit can be confused with Queen Palm.
 - Montgomery Palm (Veitchia montgomeryana) vs Christmas Palm (Adonidia merrillii): Both are small elegant palms with crownshafts. Christmas Palm stays under 25ft with bright red fruit clusters; Montgomery is taller and has orange-red fruit.
+- Christmas Palm (Adonidia merrillii) vs Joannis Palm (Veitchia joannis) vs Solitaire or Alexander Palm (Ptychosperma elegans): three different species with slim ringed trunks and green crownshafts. Christmas Palm is short, with stiffly arched fronds. Joannis is much taller, with long drooping leaflets. Solitaire has broad leaflets whose ends look cut off or ragged.
 - Sylvester/Silver Date Palm (Phoenix sylvestris) vs Canary Island Date Palm (Phoenix canariensis): Both are large, robust feather palms with spines at the base of the fronds. Canary Island is much bulkier with a massive pineapple-like trunk base; Sylvester is more slender with a silvery-gray frond color.
 
 California pairs:
