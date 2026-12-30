@@ -57,6 +57,35 @@
       :root { --app-w: 430px; }
     }
 
+    /* ─── Desktop: panels either side of the app column ── */
+    .desk { display: none; }
+    @media (hover: hover) and (pointer: fine) and (min-width: 1100px) {
+      html, body { background: #0c2419 !important; }
+      body { background: radial-gradient(1100px 800px at 50% 35%, #1f5a40, #0c2419) fixed !important; }
+      #app { background: var(--bg); box-shadow: 0 0 80px rgba(0,0,0,.45); }
+      #a2hs-banner { display: none !important; }
+      .desk {
+        display: flex; flex-direction: column; justify-content: center; align-items: flex-start;
+        position: fixed; top: 0; bottom: 0; width: min(330px, calc(50vw - 215px - 72px)); color: #fff;
+      }
+      .desk-left  { right: calc(50% + 215px + 44px); }
+      .desk-right { left: calc(50% + 215px + 44px); }
+      .desk h1 { font-size: clamp(2rem, 3.1vw, 2.9rem); line-height: 1.06; font-weight: 800; letter-spacing: -.02em; text-wrap: balance; }
+      .desk h2 { font-size: 1.1rem; margin-top: 18px; }
+      .desk p  { margin-top: 14px; line-height: 1.55; color: #d3eadc; }
+      .desk-try {
+        margin-top: 26px; min-height: 48px; padding: 0 22px; border: 0; border-radius: 50px;
+        background: #ffd21f; color: #12352a; font-family: inherit; font-size: 1rem; font-weight: 700; cursor: pointer;
+      }
+      .desk-try:hover { background: #ffdf5c; }
+      .desk-try:disabled { opacity: .6; cursor: default; }
+      .desk-try:focus-visible, .desk a:focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+      .desk .desk-small { font-size: .85rem; color: #a9cdb9; }
+      .desk-qr { background: #fff; padding: 14px; border-radius: 14px; }
+      .desk-qr img { display: block; width: 132px; height: 132px; }
+      .desk a { color: #fff; text-underline-offset: 3px; }
+    }
+
     /* ─── Reset & Base ───────────────────────────────── */
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -2034,6 +2063,20 @@
   <div class="celebration-dismiss-hint">Tap anywhere to continue</div>
 </div>
 
+<!-- Desktop only: shown beside the app on wide screens with a mouse -->
+<aside class="desk desk-left" aria-label="About Palm ID">
+  <h1>Which palm is that?</h1>
+  <p>Upload a photo and Palm ID names the palm, says how sure it is and points out what gave it away.</p>
+  <button class="desk-try" id="desk-try">Try it with a sample photo</button>
+  <p class="desk-small">Free, with no account. You get five requests a day.</p>
+</aside>
+<aside class="desk desk-right" aria-label="Open Palm ID on your phone">
+  <div class="desk-qr"><img src="assets/qr.svg" alt="QR code that opens Palm ID"></div>
+  <h2>Better outdoors</h2>
+  <p>Scan this with your phone and take it for a walk. It saves every palm you find.</p>
+  <p class="desk-small">Built by Willy Volk. <a href="https://github.com/WillyVolk/palm-id">See how it works</a></p>
+</aside>
+
 <div id="app">
 
   <!-- ═══════════════════════════════════════════════════
@@ -2471,6 +2514,7 @@ let askMoreConversation    = [];     // F2: [{role, content}] for current sessio
 let currentAskMorePalm     = null;   // F2: result object for the open panel
 let askMoreSending         = false;  // F2: prevent double-send
 let currentImages          = [];     // F4: [{apiUrl, thumbUrl}] multi-photo
+let usingSample            = false;  // true while the desktop sample photo is being identified
 let isAddingPhoto          = false;  // F4: true when next file-input change appends
 
 // ─── DOM refs ────────────────────────────────────────────────
@@ -2726,7 +2770,7 @@ async function doIdentification() {
     // Run GPS capture in parallel with the API call
     const [result, coords] = await Promise.all([
       identifyPalm(imgs, apiKey),
-      getGPSCoords(),
+      usingSample ? null : getGPSCoords(),   // a sample photo wasn't taken here
     ]);
     currentResult = result;
     const thumbForResult = (currentImages[0] || {}).thumbUrl || currentThumbDataUrl;
@@ -2745,6 +2789,33 @@ async function doIdentification() {
     showLoading(false);
   }
 }
+
+// ─── Desktop: try it with a sample photo ─────────────────────
+$('desk-try').addEventListener('click', async () => {
+  const btn = $('desk-try');
+  btn.disabled = true;
+  usingSample = true;
+  try {
+    const blob = await (await fetch('assets/sample-palm.jpg')).blob();
+    const [apiUrl, thumbUrl] = await resizeImage(new File([blob], 'palm.jpg', { type: 'image/jpeg' }), MAX_IMG_DIM, THUMB_DIM);
+    resetCameraScreen();
+    showScreen('camera');
+    currentImages = [{ apiUrl, thumbUrl }];
+    currentImageDataUrl = apiUrl;
+    currentThumbDataUrl = thumbUrl;
+    previewImg.src = apiUrl;
+    uploadZone.style.display = 'none';
+    previewWrap.style.display = 'flex';
+    $('identify-btn').click();
+    // The app disables Identify while it works; follow it
+    while ($('identify-btn').disabled) await new Promise(r => setTimeout(r, 300));
+  } catch (err) {
+    console.error('Sample photo failed:', err);
+  } finally {
+    btn.disabled = false;
+    usingSample = false;
+  }
+});
 
 // ─── API Key Modal ────────────────────────────────────────────
 let _apiKeyModalCallback = null;
