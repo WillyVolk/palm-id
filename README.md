@@ -128,9 +128,9 @@ If you run your own copy without the worker, the app asks for your Anthropic API
 
 **Change the model.** The model is set in one constant:
 ```js
-const API_MODEL = 'claude-opus-4-6';
+const API_MODEL = 'claude-opus-5-6';
 ```
-Swap it for `claude-sonnet-4-6` if you want faster, cheaper calls and are willing to trade some accuracy on the harder confusion pairs.
+Swap it for `claude-sonnet-5-6` if you want faster, cheaper calls and are willing to trade some accuracy on the harder confusion pairs.
 
 **Change the subject entirely.** The architecture is just "photo → Claude vision → structured result → history." The system prompt and the result parser are the only palm-specific parts. Point it at succulents, mushrooms, birds, or whatever you keep misidentifying on walks.
 

@@ -29,7 +29,8 @@ export function identifyPayload(body, model) {
       ? 'Please identify the palm tree in this photo.'
       : 'These photos show the same palm from different angles. Use them together to identify it.',
   });
-  return { model, max_tokens: 1024, system: SYSTEM_PROMPT, messages: [{ role: 'user', content }] };
+  // Room to reason before answering; the answer itself is about 400 tokens.
+  return { model, max_tokens: 3000, system: SYSTEM_PROMPT, messages: [{ role: 'user', content }] };
 }
 
 export function askPayload(body, model) {
@@ -43,7 +44,7 @@ export function askPayload(body, model) {
   const palm = body?.palm || {};
   return {
     model,
-    max_tokens: 512,
+    max_tokens: 1500,
     system:
       'You are a South Florida palm expert. Answer questions about palms and their care, concisely. ' +
       'If a question is about anything else, say you can only help with palms. The palm just identified: ' +

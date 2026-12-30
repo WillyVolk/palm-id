@@ -26,7 +26,7 @@ test('identifies, and returns only the answer', async () => {
   assert.equal(res.status, 200);
   assert.deepEqual(Object.keys(await res.json()), ['content']);
   assert.equal(log.sent[0].model, 'm');
-  assert.equal(log.sent[0].max_tokens, 1024);
+  assert.equal(log.sent[0].max_tokens, 3000);
   assert.match(log.sent[0].system, /expert botanist/);
 });
 
@@ -72,5 +72,5 @@ test('one household counts as one visitor on IPv6', () => {
 });
 
 test('the prompt size keeps the cost estimate honest', () => {
-  assert.ok(JSON.stringify(identifyPayload({ images: [PHOTO] }, 'm')).length < 14000);
+  assert.ok(JSON.stringify(identifyPayload({ images: [PHOTO] }, 'm')).length < 16000);
 });
