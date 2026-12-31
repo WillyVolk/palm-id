@@ -2493,7 +2493,7 @@ const API_URL             = 'https://api.anthropic.com/v1/messages';
 const FREE_API_URL        = 'https://palm-id.willyvolk.workers.dev';
 
 // The prompt lives in prompt.js so the worker can use the same copy.
-const loadPrompt = async () => (await import('./prompt.js')).SYSTEM_PROMPT;
+const loadPrompt = () => import('./prompt.js');
 
 // ─── State ───────────────────────────────────────────────────
 let currentImageDataUrl    = null;   // full-size (resized to 1024px) for API
@@ -2887,6 +2887,12 @@ async function callClaude(payload, apiKey) {
     response = await doFetch();
   }
 
+  // A custom model may not accept the answer format; the prompt also asks for JSON
+  if (response.status === 400 && payload.output_config) {
+    const { output_config, ...plain } = payload;
+    return callClaude(plain, apiKey);
+  }
+
   if (!response.ok) {
     const errBody = await response.text();
     let errMsg = `API error ${response.status}`;
@@ -2951,11 +2957,13 @@ async function identifyPalm(images, apiKey) {
       : 'Please identify the palm tree shown across these photos.',
   });
 
+  const { SYSTEM_PROMPT, OUTPUT_CONFIG } = apiKey ? await loadPrompt() : {};
   const data = apiKey
     ? await callClaude({
         model: API_MODEL,
         max_tokens: 3000,
-        system: await loadPrompt(),
+        system: SYSTEM_PROMPT,
+        output_config: OUTPUT_CONFIG,
         messages: [{ role: 'user', content: contentItems }],
       }, apiKey)
     : await callFree('/identify', { images: images.map(img => img.apiUrl) });
@@ -2963,15 +2971,13 @@ async function identifyPalm(images, apiKey) {
   // Extract text content from response
   const rawText = replyText(data);
 
-  // Strip any accidental markdown code fences
-  const cleanText = rawText.replace(/```json\n?/g, '').replace(/```\n?/g, '').trim();
-
+  // Take the JSON object even if there are words or code fences around it
   let parsed;
   try {
-    parsed = JSON.parse(cleanText);
+    parsed = JSON.parse(rawText.slice(rawText.indexOf('{'), rawText.lastIndexOf('}') + 1));
   } catch (parseErr) {
     console.warn('JSON parse failed, raw response:', rawText);
-    throw new Error(`Could not parse AI response. Raw text: "${rawText.slice(0, 200)}"`);
+    throw new Error("Palm ID couldn't finish its answer. Please try again, or try a closer photo of the fronds.");
   }
 
   return parsed;

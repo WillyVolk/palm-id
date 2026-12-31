@@ -4,7 +4,7 @@
 // the browser sends only photos or a follow-up question, and this file decides
 // the prompt, the model and the reply length. Two daily caps bound the cost.
 
-import { SYSTEM_PROMPT } from '../../prompt.js';
+import { SYSTEM_PROMPT, OUTPUT_CONFIG } from '../../prompt.js';
 
 const API_URL = 'https://api.anthropic.com/v1/messages';
 const MAX_BODY_BYTES = 4_000_000;
@@ -30,7 +30,7 @@ export function identifyPayload(body, model) {
       : 'These photos show the same palm from different angles. Use them together to identify it.',
   });
   // Room to reason before answering; the answer itself is about 400 tokens.
-  return { model, max_tokens: 3000, system: SYSTEM_PROMPT, messages: [{ role: 'user', content }] };
+  return { model, max_tokens: 3000, system: SYSTEM_PROMPT, output_config: OUTPUT_CONFIG, messages: [{ role: 'user', content }] };
 }
 
 export function askPayload(body, model) {
@@ -105,17 +105,24 @@ export default {
       });
     }
 
+    const send = body => fetch(API_URL, {
+      method: 'POST',
+      headers: {
+        'content-type': 'application/json',
+        'x-api-key': env.ANTHROPIC_API_KEY,
+        'anthropic-version': '2023-06-01',
+      },
+      body: JSON.stringify(body),
+    });
     let upstream;
     try {
-      upstream = await fetch(API_URL, {
-        method: 'POST',
-        headers: {
-          'content-type': 'application/json',
-          'x-api-key': env.ANTHROPIC_API_KEY,
-          'anthropic-version': '2023-06-01',
-        },
-        body: JSON.stringify(payload),
-      });
+      upstream = await send(payload);
+      if (upstream.status === 400 && payload.output_config) {
+        // The model may not accept the answer format; the prompt also asks for JSON
+        console.error('Retrying without output_config', (await upstream.text()).slice(0, 300));
+        const { output_config, ...plain } = payload;
+        upstream = await send(plain);
+      }
     } catch {
       upstream = null;
     }

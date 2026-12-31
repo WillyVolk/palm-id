@@ -27,6 +27,8 @@ test('identifies, and returns only the answer', async () => {
   assert.deepEqual(Object.keys(await res.json()), ['content']);
   assert.equal(log.sent[0].model, 'm');
   assert.equal(log.sent[0].max_tokens, 3000);
+  const { schema } = log.sent[0].output_config.format;
+  assert.deepEqual(schema.required, Object.keys(schema.properties));
   assert.match(log.sent[0].system, /expert botanist/);
 });
 
@@ -72,5 +74,18 @@ test('one household counts as one visitor on IPv6', () => {
 });
 
 test('the prompt size keeps the cost estimate honest', () => {
-  assert.ok(JSON.stringify(identifyPayload({ images: [PHOTO] }, 'm')).length < 16000);
+  assert.ok(JSON.stringify(identifyPayload({ images: [PHOTO] }, 'm')).length < 22000);
+});
+
+test('retries once without the answer format if the API rejects it', async () => {
+  const { log, call } = setup();
+  const ok = globalThis.fetch;
+  globalThis.fetch = async (url, init) => {
+    const res = await ok(url, init);
+    return JSON.parse(init.body).output_config ? new Response('bad format', { status: 400 }) : res;
+  };
+  assert.equal((await call('/identify', { images: [PHOTO] })).status, 200);
+  assert.equal(log.sent.length, 2);
+  assert.equal(log.sent[1].output_config, undefined);
+  assert.equal(log.given, 0);
 });
